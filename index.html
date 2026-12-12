@@ -1,57 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AURELIUS | The Gold Standard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether Chrono | Watch Configurator</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav>
-        <div class="logo">AURELIUS</div>
-        <ul class="nav-links">
-            <li><a href="#">Timepieces</a></li>
-            <li><a href="#">Maison</a></li>
-            <li><a href="#">Boutiques</a></li>
-        </ul>
-        <a href="#" class="cta-btn">Pre-Order</a>
+  <header class="navbar">
+    <div class="brand">AETHER<span>.</span></div>
+    <nav class="nav-links">
+      <a href="#configurator">Configure</a>
+      <a href="#specs">Specs</a>
     </nav>
+    <div class="bag-counter" id="bagBtn">
+      Bag (<span id="bagCount">0</span>)
+    </div>
+  </header>
 
-    <header class="hero">
-        <div class="hero-text">
-            <span class="subtitle">Swiss Made • Est. 1924</span>
-            <h1>The Midnight <br> Chronograph</h1>
-            <p>
-                Forged from 18k rose gold and featuring our signature perpetual movement. 
-                A statement of power, precision, and prestige.
-            </p>
-            <div class="btn-container">
-                <a href="#" class="primary-btn">Discover Model</a>
-                <a href="#" class="secondary-btn">Watch Film</a>
-            </div>
-        </div>
-        
-        <div class="hero-image">
-            <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?q=80&w=800&auto=format&fit=crop" alt="Luxury Gold Watch">
-        </div>
-    </header>
+  <main class="configurator" id="configurator">
+    <!-- Watch Preview -->
+    <section class="preview-panel">
+      <div class="watch-stage">
+        <div class="stage-glow" id="stageGlow"></div>
+        <img
+          src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?q=80&w=800&auto=format&fit=crop"
+          alt="Aether Chrono Watch"
+          id="watchImage"
+          class="watch-img"
+        >
+        <div class="engraving-badge" id="engravingPreview"></div>
+      </div>
 
-    <section class="specs">
-        <div class="spec-box">
-            <h3>42mm</h3>
-            <p>Case Diameter</p>
-        </div>
-        <div class="spec-box">
-            <h3>Sapphire</h3>
-            <p>Crystal Dome</p>
-        </div>
-        <div class="spec-box">
-            <h3>5 ATM</h3>
-            <p>Water Resistance</p>
-        </div>
+      <div class="preview-meta">
+        <span id="activeFinishLabel">Obsidian Steel</span>
+        <span class="dot">•</span>
+        <span id="activeSizeLabel">42mm</span>
+        <span class="dot">•</span>
+        <span id="activeStrapLabel">Brushed Steel</span>
+      </div>
     </section>
 
+    <!-- Customization Controls -->
+    <section class="controls-panel">
+      <p class="eyebrow">Series IV Automatic</p>
+      <h1>Aether Chrono</h1>
+      <p class="subtitle">
+        Sapphire crystal, 100m water resistance, and precision automatic movement.
+        Switch finishes below to preview in real time.
+      </p>
+
+      <div class="price-row">
+        <span class="price" id="totalPrice">$499</span>
+        <span class="stock-note">In stock • Free shipping</span>
+      </div>
+
+      <!-- Finish Selector -->
+      <div class="control-group">
+        <div class="label-row">
+          <label>Case Finish</label>
+          <span class="selected-value" id="finishName">Obsidian Steel</span>
+        </div>
+        <div class="swatch-list" id="finishSwatches">
+          <button class="swatch active" data-finish="obsidian" title="Obsidian Steel" style="background: #2c2f36;"></button>
+          <button class="swatch" data-finish="gold" title="Royal Gold" style="background: #c9a24b;"></button>
+          <button class="swatch" data-finish="ocean" title="Midnight Blue" style="background: #1f4e79;"></button>
+          <button class="swatch" data-finish="emerald" title="Emerald Edition" style="background: #1e6b52;"></button>
+          <button class="swatch" data-finish="rose" title="Rose Copper" style="background: #b76e79;"></button>
+          <button class="swatch" data-finish="silver" title="Arctic Silver" style="background: #bfc5cc;"></button>
+        </div>
+      </div>
+
+      <!-- Case Size Selector -->
+      <div class="control-group">
+        <div class="label-row">
+          <label>Case Size</label>
+          <span class="selected-value" id="sizeNote">Standard fit</span>
+        </div>
+        <div class="pill-group" id="sizeOptions">
+          <button class="pill" data-size="40mm" data-price="0" data-scale="0.94">40mm</button>
+          <button class="pill active" data-size="42mm" data-price="0" data-scale="1">42mm</button>
+          <button class="pill" data-size="44mm" data-price="40" data-scale="1.05">44mm (+$40)</button>
+        </div>
+      </div>
+
+      <!-- Strap Selector -->
+      <div class="control-group">
+        <div class="label-row">
+          <label>Strap Material</label>
+        </div>
+        <div class="pill-group" id="strapOptions">
+          <button class="pill active" data-strap="Brushed Steel" data-price="0">Brushed Steel</button>
+          <button class="pill" data-strap="Italian Leather" data-price="35">Leather (+$35)</button>
+          <button class="pill" data-strap="Sport Silicone" data-price="-20">Silicone (-$20)</button>
+        </div>
+      </div>
+
+      <!-- Optional Caseback Engraving -->
+      <div class="control-group">
+        <div class="label-row">
+          <label for="engravingInput">Caseback Engraving (Optional)</label>
+          <span class="selected-value" id="charCount">0 / 16</span>
+        </div>
+        <input
+          type="text"
+          id="engravingInput"
+          maxlength="16"
+          placeholder="Add initials or date..."
+        >
+      </div>
+
+      <!-- Actions -->
+      <div class="action-row">
+        <button class="btn-primary" id="addToBagBtn">Add to Bag</button>
+        <button class="btn-secondary" id="resetBtn">Reset</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="specs-section" id="specs">
+    <h2>Technical Specifications</h2>
+    <div class="specs-grid">
+      <div class="spec-card">
+        <h3>Movement</h3>
+        <p>Japanese Miyota 9015 Automatic, 42-hour power reserve</p>
+      </div>
+      <div class="spec-card">
+        <h3>Crystal</h3>
+        <p>Scratch-resistant sapphire with anti-reflective coating</p>
+      </div>
+      <div class="spec-card">
+        <h3>Water Resistance</h3>
+        <p>10 ATM / 100 meters with screw-down crown</p>
+      </div>
+      <div class="spec-card">
+        <h3>Warranty</h3>
+        <p>3-year international hardware & movement coverage</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bag Drawer -->
+  <div class="bag-overlay" id="bagOverlay"></div>
+  <aside class="bag-drawer" id="bagDrawer">
+    <div class="bag-header">
+      <h2>Your Bag</h2>
+      <button class="close-bag" id="closeBagBtn">&times;</button>
+    </div>
+
+    <div class="bag-items" id="bagItems">
+      <p class="empty-bag">Your bag is empty.</p>
+    </div>
+
+    <div class="bag-footer">
+      <div class="bag-total-row">
+        <span>Total</span>
+        <span id="bagTotal">$0</span>
+      </div>
+      <button class="btn-primary" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
